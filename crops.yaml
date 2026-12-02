@@ -23,3 +23,10 @@ available_crops:
   - wheat
   - seed_onion
   - oats
+  - quinoa
+  - winterrye
+  - fibre_hemp
+  - durum_wheat
+  - fallow
+  - linseed
+  #- mustard

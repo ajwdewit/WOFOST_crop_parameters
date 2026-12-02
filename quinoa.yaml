@@ -1,7 +1,7 @@
 # Crop parameter file for use with the PCSE/WISS implementations of the WOFOST
 # crop simulation model
 #
-# Creation date: 2026-09-09
+# Creation date: 2026-11-26
 #
 # Contact: Allard de Wit (allard.dewit@wur.nl)
 #          Wageningen University and Research Centre
@@ -11,47 +11,28 @@
 #                   - http://www.wageningenur.nl/wofost
 #                   - https://github.com/ajwdewit/WOFOST_crop_parameters
 #
-# How the Values were derived
+# Note: parameters are experimental and require better testing to consolidate them.
 #
-# *AMAXTB*
-# 31.2 += 1.9 micromol/m2/sec equals 49.4 kg CO2/ha/hr from Tang et al
-# Reduction in AMAX with DVS based Lithuanian calibration
-#
-# Base temperatures (TBASEM and DTSMTB)
-# Derived from Lithuanian study
-#
-# TSUM1/TSUM2/TSUMEM
-# Estimated from Lithuanian study mentioning local cycle length of 135 days
-#
-# TWDI
-# EStimated from Lithuanian study as:
-# 16 * 0.000669/0.00075 = 14.272  # equivalent initial leaf biomass in kg/ha
-# TDWI = 14.272/0.4/0.5 = initial dry weight to reach initial leaf area [kg/ha]
-
-
-
 Version: 1.0.0
 Metadata: &meta
     Creator: Allard de Wit
-    Contributor: 
+    Contributor: Estrella Delgado et al.
     Contact: allard.dewit@wur.nl
     Publisher: Wageningen Environmental Research
-    Title: Parameter sets for the WOFOST7.2/7.3 model for simulating hemp
-    Date: 2022-02-13
+    Title: Paramemeter sets for the WOFOST 7.2/7.3 cropping system model for wheat
+    Date: 2026-11-26
     Language: EN
     Format: YAML
-    Subject: WOFOST parameters for hemp
-    Description: This file provides parameters for a hemp variety calibrated on
-         experimental data from Lithuania. The original parameters were derived for SUCROS, those have been converted to WOFOST while
-         Photosynthesis parameters were derived from Tang et al (2017)
-    Identifier:
+    Subject: Generic crop parameters for quinoa 
+    Description: This file provides parameters for quinoa cultivars. Most parameters derived from Estrella Delgado et al. except for the maximum rooting depth which was derived from Mirsafi et al. (equation 2)
+    Identifier: 
     Relation:
-    Source: https://doi.org/10.1016/j.eja.2022.126576; https://doi.org/10.1111/gcbb.12451
-    Type: article
+    Source: https://doi.org/10.1016/j.agwat.2025.109356, https://doi.org/10.1016/j.jafr.2024.100970
+    Type: 
     Coverage:
-       Region: Northern and Western Europe
+       Region: W-Europe, N-Africa
     Rights: European Union Public License (EUPL)
-    Keyword: Hemp; Cannabis sativa 
+    Keyword: quinoa, WOFOST, Chenopodium quinoa
 CropParameters:
     GenericC3: &GenericC3
         CO2EFFTB:
@@ -104,13 +85,14 @@ CropParameters:
          - multiplication factor for AMAX to account for an increasing CO2 concentration
          - ['PPM', '-']
     EcoTypes:
-        hemp: &hemp
+        quinoa: &quinoa
             <<: *GenericC3
+          
             #
             # EMERGENCE
             #
             TBASEM:
-            -  4.0
+            -  2.0
             - Lower threshold temperature for emergence
             - ['C']
             TEFFMX:
@@ -118,36 +100,38 @@ CropParameters:
             - maximum effective temperature for emergence
             - ['C']
             TSUMEM:
-            -  110
+            -  -99
             - temperature sum from sowing to emergence
             - ['C.d']
             #
             # PHENOLOGICAL DEVELOPMENT
             #
             IDSL:
-            -  0
+            - 0
             - indicates whether pre-anthesis development depends on temperature (=0), plus daylength (=1) , plus vernalization (=2)
             - ['NA']
             DLO:
-            - -99.0
+            - 14.0
             - optimum daylength for development
             - ['hr']
             DLC:
-            - -99.0
+            -  8.0
             - critical daylength (lower threshold)
             - ['hr']
             TSUM1:
-            -  800
+            - 1000
             - temperature sum from emergence to anthesis
             - ['C.d']
             TSUM2:
-            -  750
+            -  -99
             - temperature sum from anthesis to maturity
             - ['C.d']
             DTSMTB:
-            - [ 0.0,  4.0,
-               35.0, 31.0,
-               45.0, 35.0]
+            - [ 0.0,  0.0,
+                2.0,  0.0,
+               20.0, 18.0,
+               25.0, 23.0,
+               35.0, 30.0]
             - daily increase in temperature sum as function of daily average temperature
             - ['C', 'C']
             DVSI:
@@ -183,19 +167,20 @@ CropParameters:
             # INITIAL STATES
             #
             TDWI:
-            -  14.30
+            -  -99.00
             - initial total crop dry weight
             - ['kg.ha-1']
             RGRLAI:
-            - 0.0075
+            - 0.09
             - maximum relative increase in LAI
             - ['d-1']
             #
             # CROP GREEN AREA
             #
             SLATB:
-            - [0.00, 0.000750,
-               2.00, 0.000750]
+            - [0.00, 0.00270,
+               1.00, 0.00270,
+               2.00, 0.00150]
             - specific leaf area as a function of DVS
             - ['-', 'ha.kg-1']
             SPA:
@@ -208,30 +193,31 @@ CropParameters:
             - specific stem area as function of DVS
             - ['-', 'ha.kg-1']
             SPAN:
-            - 25.0
+            - 37.0
             - life span of leaves growing at 35 Celsius
             - ['d']
             TBASE:
-            -  0.0
+            -  2.0
             - lower threshold temperature for ageing of leaves
             - ['C']
             #
             # CO2 ASSIMILATION
             #
             KDIFTB:
-            - [0.00, 0.440,
-               2.00, 0.440]
+            - [0.00, 0.850,
+               2.00, 0.850]
             - extinction coefficient for diffuse visible light as function of DVS
             - ['-', '-']
             EFFTB:
-            - [ 0.0, 0.470,
-               40.0, 0.470]
+            - [ 0.0, 0.450,
+               40.0, 0.450]
             - initial light-use efficiency single leaf as function of daily mean temperature
             - ['C', 'kg.ha-1.hr-1.J-1.m2.s1']
+            # Derived from BE variety, but no drop to AMAX=0 at DVS=2. This is unlikely.
             AMAXTB:
-            - [0.00, 49.40,
-               1.60, 49.40,
-               2.00, 24.70]
+            - [0.00, 35.2,
+               1.00, 35.2,
+               2.00, 5.]
             - maximum leaf CO2 assimilation rate as function of DVS
             - ['-', 'kg.ha-1.hr-1']
             REFCO2L:
@@ -239,14 +225,14 @@ CropParameters:
             - CO2 level at which AMAX and EFF were measured
             - ['PPM']
             TMPFTB:
-            - [  0.0, 0.00,
-                 9.0, 0.70,
-                16.0, 0.80,
-                18.0, 0.94,
-                20.0, 1.0,
-                30.0, 1.0,
-                35.0, 0.5,
-                40.0, 0.0]
+            - [ 0.0, 0.010,
+                3.0, 0.010,
+               10.0, 0.750,
+               15.0, 1.000,
+               20.0, 1.000,
+               26.0, 0.750,
+               33.0, 0.010,
+               40.0, 0.000]
             - reduction factor of AMAX as function of average daytime (*not* daily)  temperature
             - ['C', '-']
             TMNFTB:
@@ -258,19 +244,19 @@ CropParameters:
             # CONVERSION EFFICIENCY OF ASSIMILATES
             #
             CVL:
-            - 0.720
+            - 0.72
             - efficiency of conversion into leaves
             - ['mass.mass-1']
             CVO:
-            - 0.740
+            - 0.50
             - efficiency of conversion into storage organs
             - ['mass.mass-1']
             CVR:
-            - 0.720
+            - 0.72
             - efficiency of conversion into roots
             - ['mass.mass-1']
             CVS:
-            - 0.690
+            - 0.69
             - efficiency of conversion into stems
             - ['mass.mass-1']
             #
@@ -289,7 +275,7 @@ CropParameters:
             - relative maintenance respiration rate of storage organs
             - ['d-1']
             RMR:
-            - 0.0100
+            - 0.010
             - relative maintenance respiration rate of roots
             - ['d-1']
             RMS:
@@ -305,32 +291,43 @@ CropParameters:
             # PARTITIONING
             #
             FRTB:
-            - [0.00, 0.600,
-               0.80, 0.0,
+            - [0.000, 0.500,
+               0.100, 0.500,
+               0.200, 0.400,
+               0.350, 0.220,
+               0.400, 0.170,
+               0.500, 0.130,
+               0.700, 0.070,
+               0.900, 0.030,
+               1.200, 0.000,
                2.000, 0.000]
             - fraction of total dry matter to roots as a function of DVS
             - ['-', 'mass.mass-1']
             FLTB:
-            - [0.000, 0.500,
-               0.800, 0.600,
-               1.500, 0.800,
+            - [0.000, 0.650,
+               0.100, 0.650,
+               0.250, 0.700,
+               0.500, 0.500,
+               0.646, 0.300,
+               0.950, 0.000,
                2.000, 0.000]
             - fraction of total dry matter to leaves as a function of DVS
             - ['-', 'mass.mass-1']
             FSTB:
-            - [0.000, 0.000,
-               0.250, 0.000,
-               0.800, 0.600,
-               1.500, 0.700,
-               1.010, 0.150,
+            - [0.000, 0.350,
+               0.100, 0.350,
+               0.250, 0.300,
+               0.500, 0.500,
+               0.646, 0.700,
+               0.950, 1.000,
+               1.000, 0.000,
                2.000, 0.000]
             - fraction of total dry matter to stems as a function of DVS
             - ['-', 'mass.mass-1']
             FOTB:
             - [0.000, 0.000,
-               0.800, 0.000,
-               1.000, 0.000,
-               1.010, 0.850,
+               0.950, 0.000,
+               1.000, 1.000,
                2.000, 1.000]
             - fraction of total dry matter to storage organs as a function of DVS
             - ['-', 'mass.mass-1']
@@ -382,7 +379,7 @@ CropParameters:
             - initial rooting depth
             - ['cm']
             RRI:
-            - 2.00
+            - 1.20
             - maximum daily increase in rooting depth
             - ['cm.d-1']
             RDMCR:
@@ -390,17 +387,214 @@ CropParameters:
             - maximum rooting depth
             - ['cm']
     Varieties:
-        Felina32:
-            <<: *hemp
+        Bastille:
+            <<: *quinoa
             Metadata:
                 <<: *meta
-                Description: Hemp variety calibrated on data from Lithuania, but 
-                    this cultivar is well adapted to the Atlantic climate and is widely grown in various parts of Europe. This variety was selected due to its suitability to be grown for flowers, seeds and fibre because it reaches full maturity under Northern climate conditions. 
+                Description: Parameters for quinoa, cultivar Bastille as developed by Estrella et al. Sowing late march to late April without irrigation.
+                Coverage:
+                   Region: W-Europe
+            TSUMEM:
+            - 80
+            - temperature sum from sowing to emergence
+            - ['C.d']
             TSUM1:
-            -  800
+            - 450
             - temperature sum from emergence to anthesis
             - ['C.d']
             TSUM2:
-            -  750
+            -  1100
             - temperature sum from anthesis to maturity
             - ['C.d']
+            TDWI:
+            -  5.00
+            - initial total crop dry weight
+            - ['kg.ha-1']
+            AMAXTB:
+            - [0.00, 35.2,
+               1.00, 35.2,
+               2.00, 5.]
+            - maximum leaf CO2 assimilation rate as function of DVS
+            - ['-', 'kg.ha-1.hr-1']
+            FRTB:
+            - [0. , 0.51,
+               0.1, 0.51,
+               0.2, 0.51,
+               0.3, 0.50,
+               0.4, 0.50,
+               0.5, 0.50,
+               0.6, 0.50,
+               0.7, 0.50,
+               0.8, 0.50,
+               0.9, 0.49,
+               1. , 0.42,
+               1.1, 0.17,
+               1.2, 0.02,
+               1.3, 0.  ,
+               1.4, 0.  ,
+               1.5, 0.  ,
+               1.6, 0.  ,
+               1.7, 0.  ,
+               1.8, 0.  ,
+               1.9, 0.  ,
+               2. , 0.]
+            - fraction of total dry matter to roots as a function of DVS
+            - ['-', 'mass.mass-1']
+            FOTB:
+            - [0.0,  0.000000,
+               0.1,  0.011186,
+               0.2,  0.018435,
+               0.3,  0.030240,
+               0.4,  0.049225,
+               0.5,  0.079155,
+               0.6,  0.124894,
+               0.7,  0.191564,
+               0.8,  0.282341,
+               0.9,  0.395111,
+               1.0,  0.520269,
+               1.1,  0.642934,
+               1.2,  0.749345,
+               1.3,  0.832314,
+               1.4,  0.891786,
+               1.5,  0.931892,
+               1.6,  0.957836,
+               1.7,  0.974172,
+               1.8,  0.984282,
+               1.9,  1.000000,
+               2.0,  1.000000]
+            - fraction of total dry matter to storage organs as a function of DVS
+            - ['-', 'mass.mass-1']
+            FLTB:
+            - [0.0,  0.859977,
+               0.1,  0.859947,
+               0.2,  0.859877,
+               0.3,  0.859714,
+               0.4,  0.859336,
+               0.5,  0.858459,
+               0.6,  0.856427,
+               0.7,  0.808436,
+               0.8,  0.717659,
+               0.9,  0.604889,
+               1.0,  0.479731,
+               1.1,  0.357066,
+               1.2,  0.250655,
+               1.3,  0.167686,
+               1.4,  0.108214,
+               1.5,  0.068108,
+               1.6,  0.042164,
+               1.7,  0.018938,
+               1.8,  0.000000,
+               1.9,  0.000000,
+               2.0,  0.000000]
+            - fraction of total dry matter to leaves as a function of DVS
+            - ['-', 'mass.mass-1']
+            FSTB:
+            - [0.0,  0.140023,
+               0.1,  0.128867,
+               0.2,  0.121688,
+               0.3,  0.110046,
+               0.4,  0.091439,
+               0.5,  0.062386,
+               0.6,  0.018679,
+               0.7,  0.000000,
+               0.8,  0.000000,
+               0.9,  0.000000,
+               1.0,  0.000000,
+               1.1,  0.000000,
+               1.2,  0.000000,
+               1.3,  0.000000,
+               1.4,  0.000000,
+               1.5,  0.000000,
+               1.6,  0.000000,
+               1.7,  0.006890,
+               1.8,  0.015718,
+               1.9,  0.000000,
+               2.0,  0.000000]
+            - fraction of total dry matter to stems as a function of DVS
+            - ['-', 'mass.mass-1']
+        # ICBA-Q5:
+            # <<: *quinoa
+            # Metadata:
+                # <<: *meta
+                # Description: Parameters for quinoa, cultivar ICBA-Q5 as developed by Estrella et al. Sowing around mid April under irrigated conditions
+                # Coverage:
+                   # Region: Morocco
+            # TSUMEM:
+            # -  170.0
+            # - temperature sum from sowing to emergence
+            # - ['C.d']
+            # TSUM1:
+            # -  715.0
+            # - temperature sum from emergence to anthesis
+            # - ['C.d']
+            # TSUM2:
+            # - 1100.0
+            # - temperature sum from anthesis to maturity
+            # - ['C.d']
+            # TDWI:
+            # -  5.00
+            # - initial total crop dry weight
+            # - ['kg.ha-1']
+            # AMAXTB:
+            # - [0.00, 20.90,
+               # 1.00, 20.90,
+               # 2.00, 5.00]
+            # - maximum leaf CO2 assimilation rate as function of DVS
+            # - ['-', 'kg.ha-1.hr-1']
+            # FRTB:
+            # - [0.000, 0.219874,
+               # 0.200, 0.219414,
+               # 0.400, 0.217295,
+               # 0.600, 0.207938,
+               # 0.800, 0.173185,
+               # 1.000, 0.097359,
+               # 1.200, 0.032023,
+               # 1.400, 0.000000,
+               # 1.600, 0.000000,
+               # 1.800, 0.000000,
+               # 2.000, 0.000000]
+            # - fraction of total dry matter to roots as a function of DVS
+            # - ['-', 'mass.mass-1']
+            # FLTB:
+            # - [0.000, 0.929960,
+               # 0.200, 0.929507,
+               # 0.400, 0.923946,
+               # 0.600, 0.860359,
+               # 0.800, 0.465000,
+               # 1.000, 0.069641,
+               # 1.200, 0.000000,
+               # 1.400, 0.000000,
+               # 1.600, 0.000000,
+               # 1.800, 0.000000,
+               # 2.000, 0.000000]
+            # - fraction of total dry matter to leaves as a function of DVS
+            # - ['-', 'mass.mass-1']
+            # FSTB:
+            # - [0.000, 0.070040,
+               # 0.200, 0.070493,
+               # 0.400, 0.076054,
+               # 0.600, 0.139641,
+               # 0.800, 0.493513,
+               # 1.000, 0.758143,
+               # 1.200, 0.500000,
+               # 1.400, 0.172216,
+               # 1.600, 0.041487,
+               # 1.800, 0.000000,
+               # 2.000, 0.000000]
+            # - fraction of total dry matter to stems as a function of DVS
+            # - ['-', 'mass.mass-1']
+            # FOTB:
+            # - [0.000, 0.000000,
+               # 0.200, 0.000000,
+               # 0.400, 0.000000,
+               # 0.600, 0.000000,
+               # 0.800, 0.041487,
+               # 1.000, 0.172216,
+               # 1.200, 0.500000,
+               # 1.400, 0.827784,
+               # 1.600, 0.958513,
+               # 1.800, 1.000000,
+               # 2.000, 1.000000]
+            # - fraction of total dry matter to storage organs as a function of DVS
+            # - ['-', 'mass.mass-1']
+ 

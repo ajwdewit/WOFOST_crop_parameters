@@ -1,0 +1,557 @@
+# Crop parameter file for fibre hemp (Cannabis sativa L.) for the PCSE implementation of
+# WOFOST 7.2 (potential and water-limited production; also usable with WOFOST 7.3).
+# Target region: Atlantic Europe (NL, BE, NW-DE, DK, IE, UK, NW-FR; c. 47-55 N).
+# Adaptations for more soutern areas (S-France, N-spain) by adapting DLC/DLC
+#
+# Creation date: 2026-11-12
+#
+# Every parameter carries a comment "Source [category] reference: derivation".
+# Categories: A = taken directly from a provided publication; B = derived from data in a
+# provided publication; C = generic WOFOST value, cotton value (COT88) or assumption (no hemp-specific data in the
+# provided publications - priority for future calibration); D = fitted/calibrated in this study
+# against data or validated models from the provided publications.
+#
+# Reference keys:
+# VDW94: van der Werf, H.M.G. (1994). Crop physiology of fibre hemp (Cannabis sativa L.). PhD
+# thesis, Wageningen Agricultural University, 152 pp.
+# AMA12: Amaducci, S., Colauzzi, M., Bellocchi, G., Cosentino, S.L., Pahkala, K., Stomph, T.J.,
+# Westerhuis, W., Zatta, A., Venturi, G. (2012). Evaluation of a phenological model for strategic
+# decisions for hemp (Cannabis sativa L.) biomass production across European sites. Industrial Crops
+# and Products 37, 100-110.
+# TANG16: Tang, K., Struik, P.C., Yin, X., Thouminot, C., Bjelkova, M., Stramkale, V., Amaducci, S.
+# (2016). Comparing hemp (Cannabis sativa L.) cultivars for dual-purpose production under
+# contrasting environments. Industrial Crops and Products 87, 33-44.
+# TANG17: Tang, K., Struik, P.C., Amaducci, S., Stomph, T.J., Yin, X. (2017). Hemp (Cannabis sativa
+# L.) leaf photosynthesis in relation to nitrogen content and temperature: implications for hemp as
+# a bio-economically sustainable crop. GCB Bioenergy (2017). doi:10.1111/gcbb.12451
+# FIN13: Finnan, J., Burke, B. (2013). Nitrogen fertilization to optimize the greenhouse gas balance
+# of hemp crops grown for biomass. GCB Bioenergy 5, 701-712. doi:10.1111/gcbb.12045
+# ZYD22: Zydelis, R., Herbst, M., Weihermuller, L., Ruzgas, R., Volungevicius, J., Barcauskaite, K.,
+# Tilvikiene, V. (2022). Yield potential and factor influencing yield gap in industrial hemp
+# cultivation under nemoral climate conditions. European Journal of Agronomy 139, 126576.
+# DEWIT19: de Wit, A., Boogaard, H., Fumagalli, D., Janssen, S., Knapen, R., van Kraalingen, D.,
+# Supit, I., van der Wijngaart, R., van Diepen, K. (2019). 25 years of the WOFOST cropping systems
+# model. Agricultural Systems 168, 154-167.
+# COT88: WOFOST cotton parameter set Cotton_VanHeemst_1988 (cotton.yaml, WOFOST_crop_parameters
+# branch wofost72; van Heemst, H.D.J., 1988, Plant data values required for simple crop growth
+# simulation models: review and bibliography, Simulation Report CABO-TT 17, Wageningen;
+# https://edepot.wur.nl/218353). Provided by the user as the most hemp-like crop file; not a hemp
+# source.
+# WOFGEN: Generic WOFOST 7.2 crop parameter sets (WOFOST_crop_parameters repository, branch
+# wofost72; mainly the winter wheat and sunflower sets). Not one of the provided hemp publications.
+#
+Version: 1.0.0
+# v2.0.0 (2026-11-12): CVL, CVR, CVS, RMR, RMS taken from the WOFOST cotton set (COT88), CVO
+# re-derived (0.58); previously CVL/CVS/CVR/RMR came from the winter-wheat set and RMS was calibrated.
+Metadata: &meta
+    Creator: Generated with Claude (Anthropic) for Sander Janssen, Wageningen Environmental Research
+    Contributor:
+    Contact:
+    Publisher:
+    Title: Parameter sets for the WOFOST7.2/7.3 model for simulating fibre hemp in Atlantic Europe
+    Date: 2026-11-12
+    Language: EN
+    Format: YAML
+    Subject: WOFOST parameters for fibre hemp (Cannabis sativa L.)
+    Description: Literature-based parameter set for fibre hemp. Phenology fitted to the
+        validated photo-thermal model of Amaducci et al. (2012) with cultivar parameters of
+        Tang et al. (2016); growth parameters derived from van der Werf (1994) and Tang et al.
+        (2017); biomass and RUE checked against Dutch field data. Not yet independently
+        validated against observed Atlantic yield trials; see accompanying documentation.
+    Identifier:
+    Relation:
+    Source: see reference keys in the file header
+    Type: Crop parameters
+    Coverage:
+       Region: Atlantic Europe
+    Rights:
+    Keyword: hemp, fibre hemp, Cannabis sativa, WOFOST
+CropParameters:
+    GenericC3: &GenericC3
+        CO2EFFTB:
+         - [40., 0.00, 360., 1.00, 720., 1.11, 1000., 1.11, 2000., 1.11]
+         - multiplication factor for EFF to account for an increasing CO2 concentration
+         - ['PPM', '-']
+        CO2TRATB:
+         - [40., 1.00, 360., 1.00, 720., 0.9, 1000., 0.9, 2000., 0.9]
+         - multiplication factor for maximum transpiration rate TRAMX to account for an increasing CO2 concentration
+         - ['PPM', '-']
+        CO2AMAXTB:
+         - [40., 0.00, 360., 1.00, 720., 1.60, 1000., 1.90, 2000., 1.90]
+         - multiplication factor for AMAX to account for an increasing CO2 concentration
+         - ['PPM', '-']
+    EcoTypes:
+        fibre_hemp: &fibre_hemp
+            <<: *GenericC3
+            # Source [C: generic WOFOST] CO2 response tables: generic C3 tables (WOFGEN), identical in cotton (COT88); hemp is C3.
+            #
+            # EMERGENCE
+            #
+            TBASEM:
+            # Source [A: direct] VDW94: Ch.4, Table 3: base temperatures 0-1 C gave the smallest CV
+            # of thermal time sowing-50% emergence (field, 1990-92); agrees with 1-2 C minimum
+            # germination temperature cited there.
+            - 1.0
+            - Lower threshold temperature for emergence
+            - ['C']
+            TEFFMX:
+            # Source [B: derived] AMA12: Optimum temperature To = 27.6 C for development (Table 3,
+            # multi-site calibration) used as upper limit of effective temperature.
+            - 27.6
+            - Maximum effective temperature for emergence
+            - ['C']
+            TSUMEM:
+            # Source [A: direct] VDW94: Ch.4, Table 3: 77.9 (Fedrina 74), 74.0 (Kompolti HTC), 80.1
+            # (K. Sargaszaru) Cd with base 1 C; mean 77.3. Consistent with 6-12 d sowing-emergence
+            # in TANG16.
+            - 77.0
+            - Temperature sum from sowing to emergence
+            - ['C.d']
+            #
+            # PHENOLOGICAL DEVELOPMENT
+            #
+            DTSMTB:
+            # Source [B: derived] VDW94; AMA12; TANG16: Base 1 C for development (VDW94 ch.4: leaf
+            # appearance base 1 C, 98% variance explained; also used by TANG16). Optimum 27.6 C and
+            # ceiling 41.3 C from the beta function of AMA12 Table 3, linearised.
+            - [0, 0,
+               1, 0,
+               27.6, 26.6,
+               41.3, 0]
+            - Daily increase in temperature sum as function of daily mean temperature
+            - ['C', 'C']
+            TSUM2:
+            # Source [B: derived] TANG16; VDW94: TANG16: seed-maturity harvest 37 d (26-52 d) after
+            # full flowering in France (48N) and 38 d in CZ; VDW94 ch.5: flowering 6-28 Aug, seed
+            # ripeness 23-26 Sep (NL). At Atlantic Aug-Sep mean temperatures (15-18 C, base 1 C)
+            # this gives c. 600-800 Cd; 700 adopted. For fibre-only harvest at full flowering use
+            # CROP_END_TYPE 'harvest' or DVSEND ~1.1.
+            - 700.0
+            - Temperature sum from anthesis to maturity (seed ripeness)
+            - ['C.d']
+            DVSI:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: Standard WOFOST value.
+            - 0.0
+            - Initial development stage
+            - ['-']
+            DVSEND:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: Standard WOFOST value;
+            # seed ripeness = DVS 2.
+            - 2.0
+            - Development stage at harvest (= 2.0 at maturity)
+            - ['-']
+            VERNBASE:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: Not used (no
+            # vernalisation in hemp, IDSL < 2).
+            - 0.0
+            - Base vernalization requirement
+            - ['d']
+            VERNSAT:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: Not used.
+            - 0.0
+            - Saturated vernalization requirement
+            - ['d']
+            VERNDVS:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: Not used.
+            - 0.0
+            - Critical DVS for vernalization to switch off
+            - ['-']
+            VERNRTB:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: Not used (dummy table).
+            - [-8, 0,
+               30, 0]
+            - Temperature response function for vernalization
+            - ['C', '-']
+            #
+            # INITIAL STATES
+            #
+            TDWI:
+            # Source [B: derived] FIN13; TANG16; VDW94: Seed rate 30 kg/ha (FIN13) to 45-60 kg/ha in
+            # fibre practice giving 100-180 plants/m2 (TANG16 Table 7; VDW94 ch.2). c. 150
+            # seedlings/m2 x ~10 mg dry weight at emergence = 15 kg/ha. Seedling weight is an
+            # assumption.
+            - 15.0
+            - Initial total crop dry weight
+            - ['kg.ha-1']
+            RGRLAI:
+            # Source [B: derived] VDW94: Ch.4, Table 5: logistic rate of PAR interception vs thermal
+            # time (base 2.5 C) b = 0.0232 per Cd (all cultivars; 0.0230-0.0234 per cultivar). In
+            # the exponential phase F ~ k*LAI, so the initial relative LAI growth rate equals b.
+            # PCSE multiplies RGRLAI by (TEMP - TBASE), hence TBASE = 2.5.
+            - 0.0232
+            - Maximum relative increase in LAI per degree-day above TBASE
+            - ['C-1.d-1']
+            #
+            # CROP GREEN AREA
+            #
+            SLATB:
+            # Source [B: derived] VDW94: Ch.6, Table 3: SLA of green leaves at 90 plants/m2
+            # (Kompolti Hybrid TC, mean 1991-92): 253 (early June, ~DVS 0.2-0.3), 343 (50%
+            # flowering, DVS 1.0), 255 (mid Sept, ~DVS 1.5), 186 cm2/g (mid Oct, ~DVS 2); 1 cm2/g =
+            # 0.00001 ha/kg. DVS 0.5 value interpolated.
+            - [0, 0.00253,
+               0.5, 0.003,
+               1, 0.00343,
+               1.5, 0.00255,
+               2, 0.00186]
+            - Specific leaf area as a function of DVS
+            - ['-', 'ha.kg-1']
+            SPA:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: No green pod area
+            # simulated.
+            - 0.0
+            - Specific pod area
+            - ['ha.kg-1']
+            SSATB:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: Stem photosynthesis
+            # ignored (standard).
+            - [0, 0,
+               2, 0]
+            - Specific stem area as function of DVS
+            - ['-', 'ha.kg-1']
+            SPAN:
+            # Source [D: calibrated/fitted] VDW94: Prior from VDW94 ch.2: average leaf life span c.
+            # 40 days (Fig. 8) = 17 physiological days at 16.5 C with TBASE 2.5 C. With SPAN 17 the
+            # simulated canopy collapsed directly after flowering (LAI ~0 by mid-Sept), because
+            # WOFOST additionally kills leaves by self-shading when LAI > 3.2/KDIF. SPAN was
+            # therefore calibrated to 26 to reproduce LAI of c. 2-4 in September (VDW94 ch.5 Table
+            # 3, ch.6 Table 3) and post-flowering RUE of c. 1.1 g/MJ.
+            - 26.0
+            - Life span of leaves growing at 35 Celsius
+            - ['d']
+            TBASE:
+            # Source [A: direct] VDW94: Ch.4: base temperature for canopy establishment (PAR
+            # interception) 2.5 C (field) and for stem elongation 2.5 C (growth chambers).
+            - 2.5
+            - Lower threshold temperature for ageing of leaves (and LAI expansion)
+            - ['C']
+            #
+            # CO2 ASSIMILATION
+            #
+            KDIFTB:
+            # Source [A: direct] VDW94: Ch.2: canopy light extinction coefficient k = 0.96 (Beer's
+            # law fitted to LAI and PAR interception, emergence to canopy closure). Measured k for
+            # PAR used as KDIF.
+            - [0, 0.96,
+               2, 0.96]
+            - Extinction coefficient for diffuse visible light as function of DVS
+            - ['-', '-']
+            EFFTB:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; TANG17: Standard C3
+            # value 0.45 (WOFOST temperate C3 sets, e.g. wheat, potato). Cotton uses 0.40 (COT88);
+            # tested but not adopted, because it lowered Futura 75 biomass on 10 Aug to 12.8 t/ha
+            # (obs. 13.8) and pre-flowering RUE to 1.57 g/MJ (obs. 1.94-2.2). Consistency check:
+            # TANG17 conversion efficiency of incident light into electron transport kappa2LL =
+            # 0.21-0.37 mol/mol corresponds to c. 0.3-0.6 kg CO2/ha/h per J/m2/s, bracketing 0.45.
+            - [0, 0.45,
+               40, 0.45]
+            - Initial light-use efficiency single leaf as function of daily mean temperature
+            - ['C', 'kg.ha-1.hr-1.J-1.m2.s1']
+            AMAXTB:
+            # Source [B/D: derived (DVS<=1) + calibrated (DVS>1)] TANG17; VDW94: DVS 0-1 (B): TANG17
+            # light-saturated net rate 31.2 umol CO2/m2/s at 25 C and high leaf N (top leaves), plus
+            # dark respiration c. 1.0-1.5 umol/m2/s at that leaf N (TANG17 Fig. 2a: Rdk = 0.74 SLN -
+            # 0.24) = c. 32.5 umol/m2/s gross x 1.584 (kg CO2/ha/h per umol/m2/s) = 52 kg CO2/ha/h.
+            # VDW94 ch.2 reported a lower 30 kg CO2/ha/h (net, LCA2 chamber); with 30-40 the
+            # simulated biomass fell well below the observed 15-17.5 t/ha. DVS > 1 (D): decline
+            # calibrated to the observed post-flowering drop of RUE (2.2 to 1.1 g/MJ PAR) attributed
+            # to leaf senescence (VDW94 ch.2 & ch.5).
+            - [0, 52,
+               1, 52,
+               1.5, 44,
+               2, 26]
+            - Maximum leaf CO2 assimilation rate as function of DVS
+            - ['-', 'kg.ha-1.hr-1']
+            TMPFTB:
+            # Source [B: derived] TANG17; VDW94: 15-40 C: Amax(T)/Amax(30 C) read from TANG17 Fig.
+            # 2d (24, 27.5, 30.5, 31, 30.5, 28 umol/m2/s at 15-40 C; plateau 25-35 C, decline > 35
+            # C). 0-10 C: linear extrapolation of the 15-20 C slope, forced to 0 at 0 C in line with
+            # the 1-2.5 C base temperatures of VDW94 (assumption). 45 C value assumed.
+            - [0, 0,
+               5, 0.45,
+               10, 0.65,
+               15, 0.77,
+               20, 0.89,
+               25, 0.98,
+               30, 1,
+               35, 0.98,
+               40, 0.9,
+               45, 0.4]
+            - Reduction factor of AMAX as function of average daytime temperature
+            - ['C', '-']
+            TMNFTB:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Identical in
+            # cotton (COT88). Generic WOFOST C3 value; no hemp data in the provided papers.
+            - [0, 0,
+               3, 1]
+            - Reduction factor of gross assimilation rate as function of low minimum temperature
+            - ['C', '-']
+            #
+            # CONVERSION EFFICIENCY OF ASSIMILATES
+            #
+            CVL:
+            # Source [C: generic WOFOST or cotton value/assumption] COT88: Taken from cotton (COT88;
+            # van Heemst 1988 value also used for sunflower, soybean, potato and most WOFOST crops).
+            # Replaces 0.685, which came from the WOFOST winter-wheat set.
+            - 0.72
+            - Efficiency of conversion into leaves
+            - ['kg.kg-1']
+            CVO:
+            # Source [B: derived] VDW94: VDW94 ch.5: assimilates for 1 g mature inflorescence (50%
+            # seed with 40% oil, 30% protein) would yield 1.19 g stem -> CVO = CVS/1.19 = 0.69/1.19
+            # = 0.58. Cotton's CVO (0.61) refers to seed cotton and lint, not a hemp inflorescence,
+            # and was not used.
+            - 0.58
+            - Efficiency of conversion into storage organs (inflorescence incl. seed)
+            - ['kg.kg-1']
+            CVR:
+            # Source [C: generic WOFOST or cotton value/assumption] COT88: Taken from cotton (COT88;
+            # van Heemst 1988 dicot value). Replaces 0.694 from the winter-wheat set; hemp and
+            # cotton both form a woody tap root.
+            - 0.72
+            - Efficiency of conversion into roots
+            - ['kg.kg-1']
+            CVS:
+            # Source [C: generic WOFOST or cotton value/assumption] COT88; VDW94: Taken from cotton
+            # (COT88), whose woody, lignified stem is closer to hemp than the winter-wheat value
+            # 0.662 used before. VDW94 notes high lignin in hemp core (c. 21%), so 0.69 may be
+            # slightly optimistic; it is the value WOFOST uses for woody-stemmed dicots.
+            - 0.69
+            - Efficiency of conversion into stems
+            - ['kg.kg-1']
+            #
+            # RESPIRATION
+            #
+            Q10:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Same value as
+            # cotton (COT88), which shares it with most WOFOST dicot sets (e.g. sunflower, soybean,
+            # potato).
+            - 2.0
+            - Relative increase in respiration rate per 10 C
+            - ['-']
+            RML:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Same value as
+            # cotton (COT88), which shares it with most WOFOST dicot sets (e.g. sunflower, soybean,
+            # potato).
+            - 0.03
+            - Relative maintenance respiration rate of leaves
+            - ['kg CH2O.kg-1.d-1']
+            RMO:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Same value as
+            # cotton (COT88), which shares it with most WOFOST dicot sets (e.g. sunflower, soybean,
+            # potato).
+            - 0.01
+            - Relative maintenance respiration rate of storage organs
+            - ['kg CH2O.kg-1.d-1']
+            RMR:
+            # Source [C: generic WOFOST or cotton value/assumption] COT88: Taken from cotton (COT88;
+            # van Heemst 1988 value used by nearly all WOFOST crops). Replaces 0.015 from the
+            # winter-wheat set.
+            - 0.01
+            - Relative maintenance respiration rate of roots
+            - ['kg CH2O.kg-1.d-1']
+            RMS:
+            # Source [C: generic WOFOST or cotton value/assumption] COT88: Taken from cotton (COT88;
+            # also sunflower and most dicots). Previously calibrated to 0.010; with the cotton
+            # conversion efficiencies the generic 0.015 keeps potential biomass within the observed
+            # range (Futura 75: 17.5 t/ha max vs 15-17.5 t/ha, VDW94 ch.2 & ch.6), so the calibrated
+            # departure is no longer needed.
+            - 0.015
+            - Relative maintenance respiration rate of stems
+            - ['kg CH2O.kg-1.d-1']
+            RFSETB:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN: No reduction (standard);
+            # identical in cotton.
+            - [0, 1,
+               2, 1]
+            - Reduction factor for senescence as function of DVS
+            - ['-', '-']
+            #
+            # PARTITIONING
+            #
+            FRTB:
+            # Source [D: calibrated/fitted] VDW94; ZYD22: Shape assumed (decreasing with DVS, zero
+            # after early seed set); level calibrated to root dry matter between the measured tap-
+            # root mass of c. 1.1 t/ha at final harvest with 15 t/ha above-ground DM (VDW94 ch.2,
+            # 1988; fine roots not recovered) and the AgroC-simulated maximum root mass of 1.93 t/ha
+            # (ZYD22).
+            - [0, 0.15,
+               0.25, 0.03,
+               0.6, 0.02,
+               0.8, 0,
+               2, 0]
+            - Fraction of total dry matter to roots as a function of DVS
+            - ['-', 'kg.kg-1']
+            FLTB:
+            # Source [B: derived] VDW94: VDW94 ch.2: most DM to leaves in first weeks; stems c. 50%
+            # of above-ground DM 4 weeks after emergence (~DVS 0.25); thereafter stem DM = 0.835 x
+            # total above-ground DM - 0.343 (Fig. 4, r2 = 0.998), i.e. marginal stem fraction
+            # 0.835-0.9 and leaf fraction 0.10-0.15. Leaf mass at flowering c. 2.0-2.4 t/ha (ch.6
+            # Table 3) used as check. The vegetative plateau is reached at DVS 0.25 (c. 4 weeks
+            # after emergence) and kept flat to DVS 1.0 because with the short-day phenology DVS
+            # advances slowly in June-July.
+            - [0, 0.7,
+               0.25, 0.15,
+               1, 0.1,
+               1.2, 0,
+               2, 0]
+            - Fraction of above-ground dry matter to leaves as a function of DVS
+            - ['-', 'kg.kg-1']
+            FSTB:
+            # Source [B: derived] VDW94; TANG16: Pre-flowering: see FLTB. Post-flowering: VDW94 ch.2
+            # (Fig. 3) shows stem growth slowing/ceasing as inflorescence DM accumulates; TANG16
+            # Table 7 shows monoecious stem yield still +0.8 to +1.9 t/ha between full flowering and
+            # seed maturity at CZ and IT. Residual stem fraction 0.2-0.25 after DVS 1.5 is a
+            # compromise.
+            - [0, 0.3,
+               0.25, 0.85,
+               1, 0.9,
+               1.2, 0.45,
+               1.5, 0.25,
+               2, 0.2]
+            - Fraction of above-ground dry matter to stems as a function of DVS
+            - ['-', 'kg.kg-1']
+            FOTB:
+            # Source [B: derived] VDW94; ZYD22: Complement of FLTB+FSTB. Checked against
+            # inflorescence DM at seed ripeness of 1.1-2.3 t/ha (VDW94 ch.2, Table 3) and 2.5-3.2
+            # t/ha flowers+seed in dual-purpose Felina 32 (ZYD22, Table 3).
+            - [0, 0,
+               1, 0,
+               1.2, 0.55,
+               1.5, 0.75,
+               2, 0.8]
+            - Fraction of above-ground dry matter to storage organs (inflorescence + seed) as a function of DVS
+            - ['-', 'kg.kg-1']
+            #
+            # DEATH RATES
+            #
+            PERDL:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Identical in
+            # cotton (COT88). Generic WOFOST value.
+            - 0.03
+            - Maximum relative death rate of leaves due to water stress
+            - ['-']
+            RDRRTB:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Identical in
+            # cotton (COT88). Generic WOFOST value.
+            - [0, 0,
+               1.5, 0,
+               1.51, 0.02,
+               2, 0.02]
+            - Relative death rate of roots as a function of DVS
+            - ['-', 'kg.kg-1.d-1']
+            RDRSTB:
+            # Source [B: derived] VDW94; TANG16: Represents post-flowering stem losses from self-
+            # thinning and death of male plants (VDW94 ch.2, ch.6: dead stem DM and plant losses;
+            # TANG16 Table 7: dioecious stem yield declined 1.5-3.6 t/ha between flowering and seed
+            # maturity). Rate 0.01 /d is an assumption sized to these losses.
+            - [0, 0,
+               1.2, 0,
+               1.21, 0.01,
+               2, 0.01]
+            - Relative death rate of stems as a function of DVS
+            - ['-', 'kg.kg-1.d-1']
+            #
+            # WATER USE
+            #
+            CFET:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Identical in
+            # cotton (COT88). Standard.
+            - 1.0
+            - Correction factor transpiration rate
+            - ['-']
+            DEPNR:
+            # Source [B: derived] ZYD22: ZYD22 parameterised root water uptake with h2 = -14 000 cm
+            # (uptake reduced only close to wilting point), 'indicating a rather water stress-
+            # tolerant crop' -> high depletion group (4.5 on WOFOST 1-5 scale). Mapping to crop
+            # group is an expert judgement; cotton (COT88) uses the same 4.5.
+            - 4.5
+            - Crop group number for soil water depletion
+            - ['-']
+            IAIRDU:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Identical in
+            # cotton (COT88). Hemp has no aerenchyma; standard upland crop.
+            - 0
+            - Air ducts in roots present (=1) or not (=0)
+            - ['-']
+            IOX:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Identical in
+            # cotton (COT88). Standard.
+            - 0
+            - Oxygen stress effect enabled (=1) or not (=0)
+            - ['-']
+            #
+            # ROOTING DEPTH
+            #
+            RDI:
+            # Source [C: generic WOFOST or cotton value/assumption] WOFGEN; COT88: Identical in
+            # cotton (COT88). Generic WOFOST value.
+            - 10.0
+            - Initial rooting depth
+            - ['cm']
+            RRI:
+            # Source [B: derived] ZYD22: Generic WOFOST rate 1.2 cm/d, identical in cotton (COT88);
+            # consistent with ZYD22 who found roots at c. 120 cm several days before harvest (c. 125
+            # d after sowing): 10 + 1.2 x ~95 d = 120 cm.
+            - 1.2
+            - Maximum daily increase in rooting depth
+            - ['cm.d-1']
+            RDMCR:
+            # Source [A: direct] ZYD22: Section 2.4: excavation in 2019 showed hemp roots extended
+            # to ~120 cm (Lithuania, loamy soil). Cotton (COT88) also uses 120 cm.
+            - 120.0
+            - Maximum rooting depth
+            - ['cm']
+    Varieties:
+        FibreHemp_45-55N:
+            <<: *fibre_hemp
+            Metadata:
+                <<: *meta
+                Description: Early/mid-flowering monoecious dual-purpose hemp (Felina 32), photoperiod-sensitive phenology for NW Atlantic Europe (47-55 N).
+            IDSL:
+            # Source [D: calibrated/fitted] AMA12; TANG16; DEWIT19: As Futura_75_Atlantic.
+            - 1
+            - Pre-anthesis development depends on temperature (=0), plus daylength (=1)
+            - ['-']
+            DLO:
+            # Source [D: calibrated/fitted] AMA12; TANG16: Fitted (RMSE 6.4 d) as for Futura 75 but
+            # with Felina 32 parameters D1 = 39.1 d, n = 25.2 (TANG16 Table 6).
+            - 15.95
+            - Optimum (photoperiodic) daylength for development
+            - ['hr']
+            DLC:
+            # Source [D: calibrated/fitted] AMA12; TANG16: Fitted jointly with DLO and TSUM1.
+            - 16.7
+            - Critical (photoperiodic) daylength (short-day response)
+            - ['hr']
+            TSUM1:
+            # Source [D: calibrated/fitted] AMA12; TANG16: Fitted jointly with DLO/DLC.
+            - 440.0
+            - Temperature sum from emergence to anthesis (photoperiod-reduced, base 1 C)
+            - ['C.d']
+        FibreHemp_40-45N:
+            <<: *fibre_hemp
+            Metadata:
+                <<: *meta
+                Description: Early/mid-flowering monoecious dual-purpose hemp (Felina 32), photoperiod-sensitive phenology for South France/Northern spain (40-45 N).
+            IDSL:
+            # Source [D: calibrated/fitted] AMA12; TANG16; DEWIT19: As Futura_75_Atlantic.
+            - 1
+            - Pre-anthesis development depends on temperature (=0), plus daylength (=1)
+            - ['-']
+            DLO:
+            # Source [D: calibrated/fitted] AMA12; TANG16: Fitted (RMSE 6.4 d) as for Futura 75 but
+            # with Felina 32 parameters D1 = 39.1 d, n = 25.2 (TANG16 Table 6).
+            - 12.5
+            - Optimum (photoperiodic) daylength for development
+            - ['hr']
+            DLC:
+            # Source [D: calibrated/fitted] AMA12; TANG16: Fitted jointly with DLO and TSUM1.
+            - 15
+            - Critical (photoperiodic) daylength (short-day response)
+            - ['hr']
+            TSUM1:
+            # Source [D: calibrated/fitted] AMA12; TANG16: Fitted jointly with DLO/DLC.
+            - 440.0
+            - Temperature sum from emergence to anthesis (photoperiod-reduced, base 1 C)
+            - ['C.d']
