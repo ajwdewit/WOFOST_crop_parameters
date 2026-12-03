@@ -16,6 +16,8 @@ Metadata: &meta
 CropParameters:
     Varieties:
         Fallow:
+            Metadata:
+                <<: *meta
             AMAXTB:
             - - 0.0
               - 35.83

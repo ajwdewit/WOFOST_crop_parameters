@@ -38,6 +38,8 @@ Metadata: &meta
 CropParameters:
     Varieties:
         winterrye_NWeurope:
+            Metadata:
+                <<: *meta
             AMAXTB:
             - - 0.0
               - 35.83

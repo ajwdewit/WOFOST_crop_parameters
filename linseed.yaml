@@ -16,6 +16,8 @@ Metadata: &meta
 CropParameters:
     Varieties:
         linseed_NW_Europe:
+            Metadata:
+                <<: *meta
             AMAXTB:
             - - 0.0
               - 35.0
